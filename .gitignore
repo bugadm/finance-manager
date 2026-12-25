@@ -1,3 +1,7 @@
 *.class
 *.txt
 .vscode/
+# Maven build
+/target/
+*.class
+finance_data.txt
