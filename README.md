@@ -43,3 +43,26 @@ Workflow: `.github/workflows/ci-cd.yml`.
 
 Готовые сборки: [Actions](https://github.com/bugadm/finance-manager/actions).
 Версии: [Releases](https://github.com/bugadm/finance-manager/releases).
+
+## Запуск через Docker
+
+Локальная сборка:
+
+```bash
+docker build -t finance-manager:local .
+docker run --rm -it finance-manager:local
+```
+
+Скачивание и запуск опубликованного образа:
+
+```bash
+docker pull ghcr.io/bugadm/finance-manager:latest
+docker run --rm -it ghcr.io/bugadm/finance-manager:latest
+```
+
+Docker-образ собирается с использованием multi-stage build.
+Сборка выполняется в Maven, финальный образ содержит
+Java Runtime 17 и исполняемый JAR.
+
+Публикация выполняется автоматически через GitHub Actions
+в GitHub Container Registry (GHCR).
