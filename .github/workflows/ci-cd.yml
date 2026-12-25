@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Set up Java 17 and cache Maven dependencies
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -41,7 +41,7 @@ jobs:
           printf '0\n' | java -jar "$jar"
 
       - name: Upload executable JAR
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: finance-manager
           path: target/finance-manager.jar
@@ -59,7 +59,7 @@ jobs:
 
     steps:
       - name: Download verified JAR
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: finance-manager
           path: dist
